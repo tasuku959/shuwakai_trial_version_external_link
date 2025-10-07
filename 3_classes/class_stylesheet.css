@@ -1,0 +1,235 @@
+body {
+  margin: 0;                                  /* 初期の余白を消すため。書くのが基本 */
+  font-family: "Hiragino Kaku Gothic ProN", sans-serif;   /* フォントを統一して見た目を整えるため。推奨だけど自由 */
+}
+
+a {        
+  text-decoration: none;   /* リンクの下線を消す */
+}
+
+.container {
+  width: 1000px;
+  padding: 0 15px;
+  margin: 0 auto;
+}
+
+
+
+/* ヘッダー */
+header {
+  height: 65px;
+  width: 100%;
+  background-color: rgba(34, 49, 52, 0.9);
+  position: fixed;  /* 要素を画面上の指定した位置に固定 */
+  top: 0px;
+  z-index: 10;  /* 要素の重なりの順序を指定 値が大きいほど上に表示される */
+}
+
+.logo {    /* JSLSlロゴ */
+  width: 100px;
+  margin-top: 0px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.logo:hover{    /* 画像にマウスを乗せると起こる変化 */
+  transform: scale(1.1);
+  opacity: 0.7;
+}
+
+.header-left{
+  float: left;
+}
+
+.back_button_wrap {    /* ツールチップ */
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip {
+  visibility: hidden;
+  width: 120px;
+  background-color: #333;
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 5px;
+  position: absolute;
+  bottom: -75%; /* ボタンの上に表示 */
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 9999;
+}
+
+.back_button_wrap:hover .tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+.header-right{
+  float: right;
+  background-color: rgba(255, 255, 255, 0.3);
+  transition: all 0.5s;
+}
+
+.header-right:hover{
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+.header-right a{
+  line-height: 65px;
+  padding: 0 25px;
+  color: white;
+  display: block;
+}
+
+
+
+
+
+
+.btn{       /* 全ボタン */
+  padding: 8px 24px;
+  color: white;
+  display: inline-block;
+  border-radius: 4px;
+  font-size: 20px;
+}
+
+.btn:active{
+  position: relative;
+  box-shadow: none;
+  top: 5px;
+}
+
+
+
+
+
+
+
+/* トップ部分 */
+.top-wrapper{
+  padding: 180px 0 100px 0;
+  background-image: url(Class_List_Top_Image.png);
+  background-size: cover;
+  background-position: center top;
+  height: 80px;
+  color: white;
+  text-align: center;
+}
+
+
+
+/* レッスン一覧部分 */
+.lesson-wrapper{
+  height: 550px;
+  padding-bottom: 10px;
+  background-color: white;
+  text-align: center;
+}
+
+.lesson_heading{     /* 日本手話を学ぼう！！ */
+  padding-top: 60px;
+  padding-bottom: 30px;
+  color: #5f5d60;
+  font-size: 50px;
+}
+
+.class_list{       /* 「クラス一覧」のボタン */
+  background-color: #2ec21b;
+  margin-bottom: 70px;
+}
+
+
+.img1{    /* 「初級コース」「上級コース」の画像 */
+  height: 220px;
+  width: 50%;
+}
+
+.beginner{            /* 「初級コース」のボタン */
+  background-color: #4874ec;
+  box-shadow: 0 5px #110d5f;
+}
+
+.beginner:hover{
+  background-color: #7292ec;
+}
+
+.advanced{            /* 「上級コース」のボタン */
+  background-color: #de75e8;
+  box-shadow: 0 5px #490a3a;
+}
+
+.advanced:hover{
+  background-color: #e394ea;
+}
+
+.lessons{
+  overflow: hidden;  /* floatの高さを親に反映させる */
+}
+
+.lesson{
+  float: left;
+  width: 50%;
+  overflow: hidden;  /* floatの高さを親に反映させる */
+}
+
+.txt-contents{
+  width: 80%;
+  display: inline-block;
+  margin-top: 20px;
+  font-size: 20px;
+  color: #727072;
+}
+
+/* フッター */
+
+
+
+
+
+/* フッター */
+footer {
+  background-color: #ffffff;  
+  padding: 100px, 0;          
+  display: flex;              /* フレックスボックス */
+  justify-content: center;    /* 横方向中央 */
+  align-items: center;        /* 縦方向中央 */
+  height: 70px;              
+  position: relative;
+  z-index: 50;                
+}
+
+/* 戻る・ホームボタン */
+.footer-buttons {
+  display: flex;
+  gap: 3em;                   /* ボタン間の余白 */
+  position: relative;
+  z-index: 10;                /* 背景画像より上に表示 */
+}
+
+.back-button,
+.home-button {
+  font-size: 1.5em;
+  text-decoration: none;
+  color: #000 !important;
+  cursor: pointer !important;            /* マウスポインターを表示 */
+  padding: 15px 20px;         /* クリック領域をさらに広げる */
+  border-radius: 8px;         /* 角を丸くして見た目を改善 */
+  background-color: rgb(255, 255, 255) !important; /* 背景色を追加 */
+  transition: all 0.3s; /* ホバー効果のトランジション */
+  pointer-events: auto !important;  /* クリックを確実に有効にする */
+  position: relative;
+  z-index: 999 !important;    /* より高いz-indexを設定 */
+  display: inline-block !important;
+}
+
+.back-button:hover,
+.home-button:hover {
+  background-color: rgba(200, 200, 200, 0.9) !important; /* ホバー時の背景色 */
+  color: #fff !important;
+  transform: scale(1.05) !important; /* ホバー時に少し拡大 */
+}
+
